@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "Campus Lost-and-Found Portal API",
+    "description": "TICT3153 Software Engineering (ICT Expo 5.0) — REST API test collection for K.H.M.P.L. Bandara (2022/ICTS/162).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/campus-lost-found"
+    }
+  ],
+  "item": [
+    {
+      "name": "List All Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items.php?page=1&per_page=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items.php"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "per_page", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Found Items by Keyword",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items.php?type=Found&q=wallet&color=Black",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items.php"],
+          "query": [
+            { "key": "type", "value": "Found" },
+            { "key": "q", "value": "wallet" },
+            { "key": "color", "value": "Black" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Single Item Detail + Smart Matches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items.php?id=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items.php"],
+          "query": [{ "key": "id", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "Get Smart Matches for Item #1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/matches.php?item_id=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "matches.php"],
+          "query": [{ "key": "item_id", "value": "1" }]
+        }
+      }
+    },
+    {
+      "name": "Get My Claims (Requires Session Cookie)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/claims.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "claims.php"]
+        }
+      }
+    },
+    {
+      "name": "Get My Notifications (Requires Session Cookie)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notifications.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notifications.php"]
+        }
+      }
+    },
+    {
+      "name": "Create Lost Item Report (Auth Required)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Lost\",\n  \"title\": \"Blue Scientific Calculator\",\n  \"category_id\": 5,\n  \"location_id\": 7,\n  \"color\": \"Blue\",\n  \"brand\": \"Casio\",\n  \"description\": \"Lost during afternoon exam near row 3 desk.\",\n  \"keywords\": \"casio calculator exam blue\",\n  \"item_date\": \"2026-12-28\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items.php"]
+        }
+      }
+    }
+  ]
+}

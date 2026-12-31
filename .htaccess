@@ -1,0 +1,14 @@
+# Campus Lost-and-Found Portal — Security & Routing Configuration
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Block direct access to internal folders
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|src|includes|database)/ - [F,L]
+</IfModule>

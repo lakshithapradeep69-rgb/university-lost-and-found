@@ -1,0 +1,10 @@
+# Private ownership proof uploads — NEVER serve directly.
+# Files are served strictly via /proof_file.php after auth & role check.
+Options -Indexes -ExecCGI
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
